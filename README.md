@@ -1,6 +1,6 @@
 # Course Management System
 
-Express, EJS, and MongoDB app built in the same structure as the student admin project.
+Express, EJS, and MongoDB app built in the same structure as the student's course admin project.
 
 ## Features
 
