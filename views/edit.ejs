@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edit Course</title>
+  <%- include("partials/theme") %>
+</head>
+<body>
+  <div class="container form-page">
+    <section class="hero">
+      <div class="panel">
+        <span class="eyebrow">Update course</span>
+        <h1>Edit Course</h1>
+        <p>Adjust the existing course record without changing the rest of the catalog structure.</p>
+      </div>
+
+      <aside class="hero-card">
+        <div class="feature">
+          <span class="pill">Editing</span>
+          <p class="meta-note">This record is already live. Update the fields below, then save the changes back to the catalog.</p>
+        </div>
+        <div class="toolbar">
+          <a class="button secondary" href="/getdata">Back to courses</a>
+        </div>
+      </aside>
+    </section>
+
+    <form action="/update/<%= data._id %>" method="POST" class="panel form-card">
+      <div class="form-intro">
+        <span class="eyebrow">Course details</span>
+        <p>Review the current values and make the necessary adjustments.</p>
+      </div>
+
+      <div class="field-grid">
+        <input type="text" name="courseName" value="<%= data.courseName %>" placeholder="Enter course name" required />
+        <input type="text" name="instructorName" value="<%= data.instructorName %>" placeholder="Enter instructor name" required />
+        <input type="number" name="duration" value="<%= data.duration %>" placeholder="Enter duration in weeks" required />
+        <input type="number" name="fee" value="<%= data.fee %>" placeholder="Enter fee" required />
+        <select name="mode" required>
+          <option value="online" <%= data.mode === "online" ? "selected" : "" %>>online</option>
+          <option value="offline" <%= data.mode === "offline" ? "selected" : "" %>>offline</option>
+        </select>
+        <textarea class="full" name="description" placeholder="Enter a short description"><%= data.description %></textarea>
+      </div>
+
+      <div class="hero-actions">
+        <button type="submit" class="button primary">Save Changes</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

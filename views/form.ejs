@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Course</title>
+  <%- include("partials/theme") %>
+</head>
+<body>
+  <div class="container form-page">
+    <section class="hero">
+      <div class="panel">
+        <span class="eyebrow">Create course</span>
+        <h1>Add Course</h1>
+        <p>Capture the essentials in a clean, focused form. Keep names, duration, fee, mode, and description ready for the catalog.</p>
+      </div>
+
+      <aside class="hero-card">
+        <div class="feature">
+          <span class="pill">Before you submit</span>
+          <ul>
+            <li>Use a concise course name that will read well in the catalog.</li>
+            <li>Keep fee and duration aligned with the intended course length.</li>
+            <li>Choose the mode that matches how the course is delivered.</li>
+          </ul>
+        </div>
+        <div class="toolbar">
+          <a class="button secondary" href="/">Back home</a>
+          <a class="button secondary" href="/getdata">View courses</a>
+        </div>
+      </aside>
+    </section>
+
+    <form action="/createdata" method="POST" class="panel form-card">
+      <div class="form-intro">
+        <span class="eyebrow">Course details</span>
+        <p>Fill in the fields below and publish the record to the catalog.</p>
+      </div>
+
+      <div class="field-grid">
+        <input type="text" name="courseName" placeholder="Enter course name" required />
+        <input type="text" name="instructorName" placeholder="Enter instructor name" required />
+        <input type="number" name="duration" placeholder="Enter duration in weeks" required />
+        <input type="number" name="fee" placeholder="Enter fee" required />
+        <select name="mode" required>
+          <option value="" selected disabled>Select mode</option>
+          <option value="online">online</option>
+          <option value="offline">offline</option>
+        </select>
+        <textarea class="full" name="description" placeholder="Enter a short description"></textarea>
+      </div>
+
+      <div class="hero-actions">
+        <button type="submit" class="button primary">Add Course</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

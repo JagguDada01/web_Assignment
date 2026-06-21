@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Courses</title>
+  <%- include("partials/theme") %>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <div class="panel">
+        <span class="eyebrow">Catalog</span>
+        <h1>Courses Data Profile</h1>
+        <p>Search the catalog, inspect every course card, and move straight into editing or cleanup when needed.</p>
+      </div>
+
+      <aside class="hero-card">
+        <div class="feature">
+          <span class="pill"><%= allcourses.length %> records</span>
+          <p class="meta-note">Current results are sorted by the most recently created course first.</p>
+        </div>
+        <div class="toolbar">
+          <a class="button secondary" href="/">Back home</a>
+          <a class="button primary" href="/insertdata">Add course</a>
+        </div>
+      </aside>
+    </section>
+
+    <div class="panel">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Search</span>
+          <p class="meta-note">Filter by course name, instructor, or delivery mode.</p>
+        </div>
+      </div>
+      <form class="searchbar" action="/searchcourse" method="GET">
+        <input type="search" name="query" placeholder="Search by course, instructor, or mode" value="<%= query || '' %>" />
+        <button type="submit">Search</button>
+      </form>
+    </div>
+
+    <% if (allcourses.length) { %>
+      <div class="grid">
+        <% allcourses.forEach((element) => { %>
+          <article class="card">
+            <span class="pill"><%= element.mode %></span>
+            <h2><%= element.courseName %></h2>
+            <p class="description"><%= element.description || "No description provided." %></p>
+
+            <div class="meta">
+              <div class="meta-row">
+                <span>Instructor</span>
+                <strong><%= element.instructorName %></strong>
+              </div>
+              <div class="meta-row">
+                <span>Duration</span>
+                <strong><%= element.duration %> weeks</strong>
+              </div>
+              <div class="meta-row">
+                <span>Fee</span>
+                <strong><%= element.fee %></strong>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              <a class="button secondary" href="/edit/<%= element._id %>">Edit</a>
+              <a class="button danger" href="/delete/<%= element._id %>">Delete</a>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <div class="empty-state">
+        <h3>No courses found</h3>
+        <p>Try a different search term or add a new course to populate the catalog.</p>
+      </div>
+    <% } %>
+  </div>
+</body>
+</html>
